@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Confirmation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #67e8f9, #3b82f6);
+        }
+
+        #container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+        }
+
+        p {
+            color: #475569;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        button {
+            background: linear-gradient(to right, #3b82f6, #06b6d4);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <h2>Mark Your Attendance</h2>
+        <p>Click the button below to record your attendance and receive your file.</p>
+        <form id="attendanceForm">
+            <button type="submit">send email ✅</button>
+        </form>
+    </div>
+
+    <script>
+        const form = document.getElementById('attendanceForm');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const response = await fetch('/markAttendance', { method: 'POST' });
+                const result = await response.text();
+
+                Swal.fire({
+                    title: '📤 Attendance Recorded!',
+                    html: `<p>${result || "Thank you for your presence in class. Your file has been sent to your email."}</p>`,
+                    icon: 'success',
+                    confirmButtonColor: '#3b82f6',
+                    width: 450,
+                    padding: '2em',
+                    background: '#f0f9ff'
+                });
+            } catch (err) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!',
+                    text: 'Unable to mark attendance. Please try again later.',
+                    confirmButtonColor: '#ef4444'
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

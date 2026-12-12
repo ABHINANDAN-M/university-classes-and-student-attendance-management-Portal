@@ -1,0 +1,4 @@
+1.1st ly when user login they give theri mail id that we store in our database
+2.we make atetendance daily acc to their registation no.
+3.from reg no we collect the mail id that store in db 
+4. then we send the mail only that mails who are present
